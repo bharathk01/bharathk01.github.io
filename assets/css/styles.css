@@ -60,6 +60,8 @@
 }
 html{
     scroll-behavior: smooth;
+    /* Black canvas so the strip under the see-through header never shows white */
+    background-color: #000;
 }
 body{
     margin: var(--header-height) 0 0 0;
@@ -626,4 +628,380 @@ img{
 .swiper-slide-active div {
     display: block;
     opacity: 1;
+}
+/* ===== EXPERIENCE ===== */
+/* Same look as the About block: centred role titles, white text on black */
+.experience__container{
+    row-gap: 3rem;
+}
+.experience__role{
+    text-align: center;
+}
+.experience__points{
+    max-width: 760px;
+    margin: 0 auto;
+    padding-left: 1.2rem;
+    text-align: left;
+    line-height: 1.7;
+}
+.experience__points li{
+    margin-bottom: .6rem;
+}
+.experience__tags{
+    margin-top: 1rem;
+}
+
+/* ===== PORTFOLIO DESCRIPTIONS ===== */
+.portfolio__desc{
+    max-width: 760px;
+    margin-top: .5rem;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* Project screenshots and diagrams: scale down whole, never crop the text */
+.portfolio__img img{
+    display: block;
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    object-fit: contain;
+    background-color: #ffffff;
+}
+
+/* ===== SKILLS GROUPS ===== */
+/* Skills grouped by area in columns, so the row width is used instead of one long list */
+.skills__groups{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem 2.5rem;
+}
+.skills__group .skills__subtitle{
+    font-size: 1.05rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid #333333;
+    margin-bottom: 1rem;
+}
+.skills__group .skills__name{
+    margin-right: .5rem;
+    margin-bottom: .6rem;
+}
+/* The old two-column skills layout reserved a column for an image; span the full row instead */
+.skills__container .skills__groups{
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+/* ===== HOME INTRO ===== */
+/* One plain line under the name so a recruiter sees the role straight away */
+.home__container{
+    row-gap: 2.5rem;
+}
+.home__tagline{
+    max-width: 560px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--white-color);
+}
+.home__actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 2rem;
+}
+.home__button{
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem 1rem;
+    font-size: .875rem;
+    border: 2px solid var(--white-color);
+    border-radius: .25rem;
+    background-color: transparent;
+    color: var(--white-color);
+    font-weight: 600;
+}
+.home__button--line{
+    background-color: transparent;
+    color: var(--white-color);
+}
+.home__button:hover{
+    background-color: var(--white-color);
+    color: #000000;
+}
+.home__button--line:hover{
+    background-color: var(--white-color);
+    color: #000000;
+}
+/* Hero grows with its content instead of a fixed screen height, and the
+   big name scales down on narrow screens so it never runs off the edge */
+.home__container{
+    height: auto;
+    min-height: calc(100vh - var(--header-height));
+    padding-top: 4.5rem;
+    padding-bottom: 6rem;
+    align-content: center;
+}
+.home__title{
+    font-size: clamp(3.2rem, 13vw, calc(var(--big-font-size) * .8));
+}
+
+/* Smooth in-page jumps from the menu, unless the visitor prefers reduced motion */
+html{
+    scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+}
+
+/* ActSure launch video: same width as the project images, cover shown until play */
+.portfolio__video{width:100%;max-width:880px;margin:0 auto 1.5rem}
+.portfolio__video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background-color:#000;border-radius:.25rem}
+
+/* Project names in the hero: plain white text, a thin underline fades in on hover */
+/* Hero project links: a faint underline is always there so people can tell they're links, and it turns solid on hover */
+.home__project{color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .25s ease,text-decoration-thickness .25s ease}
+.home__project:hover,.home__project:focus-visible{text-decoration-color:currentColor;text-decoration-thickness:2px}
+/* Cards reached from hero links shouldn't hide under the fixed header */
+#actsure,#statereel{scroll-margin-top:calc(var(--header-height) + 1rem)}
+
+/* Header: faintly see-through with a blur, plus a hairline so it separates from content.
+   The blur lives on a ::before layer: backdrop-filter on the header itself would trap the
+   fixed mobile menu inside the header box. Browsers without blur keep the solid black. */
+.l-header{border-bottom:1px solid rgba(255,255,255,.08)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .l-header{background-color:transparent}
+    .l-header::before{content:"";position:absolute;inset:0;z-index:-1;background-color:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+}
+/* Mobile drawer: solid black with a faint edge so links stay easy to read */
+@media screen and (max-width:767px){
+    .nav__menu{border-left:1px solid rgba(255,255,255,.08)}
+}
+
+/* Experience points: the global ul reset removes bullets, so bring back round dots like the articles list */
+.experience__points{padding-left:1.6rem;list-style:disc outside}
+.experience__points li{padding-left:.4rem;margin-bottom:.9rem}
+.experience__tags{margin-top:1.75rem}
+
+/* Site icon inside each hero button */
+.home__button i{font-size:1.15rem}
+
+/* Scroll cue: vertical label pinned to the bottom-right of the first screen, arrow underneath.
+   Positioned with right/bottom, not transform, because ScrollReveal writes its own transform on .home__scroll */
+.home__scroll{position:absolute;right:2.5rem;bottom:2rem;padding:0;margin:0}
+.home__scroll-link{writing-mode:vertical-rl;transform:none;display:inline-flex;align-items:center;gap:.5rem;font-size:1rem;letter-spacing:.08em;color:rgba(255,255,255,.92);transition:color .25s ease}
+.home__scroll-link:hover{color:#fff}
+.home__scroll-link i{font-size:1.6rem;animation:scroll-nudge 1.8s ease-in-out infinite}
+@keyframes scroll-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion: reduce){.home__scroll-link i{animation:none}}
+@media screen and (max-width:767px){.home__scroll{right:1rem;bottom:1.25rem}.home__scroll-link{font-size:.85rem}}
+
+/* Project link labels next to their icons */
+.portfolio__details .about__social-icon{display:inline-flex;align-items:center;gap:.4rem}
+.portfolio__label{font-family:var(--body-font);font-size:1rem;font-weight:600}
+
+/* Faint rule and extra room between projects so each card reads as its own item */
+.portfolio__container + .portfolio__container{position:relative;margin-top:3.5rem;padding-top:3.5rem}
+.portfolio__container + .portfolio__container::before{content:"";position:absolute;top:0;left:50%;width:min(880px,90%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+
+/* Section breaks: the same faint fading rule used between projects, so each section starts cleanly */
+.section + .section{position:relative}
+.section + .section::before{content:"";position:absolute;top:0;left:50%;width:min(1024px,90%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent)}
+
+/* Even gap under every section title: drop the extra top spacing that About, Experience and Portfolio carried */
+.experience__role .about__subtitle{margin-top:0}
+.portfolio__container h4{margin-top:0}
+@media screen and (min-width:768px){
+    .about__container{padding:0 0 1rem}
+}
+
+/* X logo sized and coloured to sit in line with the icon-font logos */
+.x-icon{width:.85em;height:.85em;fill:currentColor;vertical-align:.06em}
+
+/* Same thin white outline on every project image and the launch video, as the original cards had */
+.portfolio__img img,.portfolio__video video{border:1px solid #fff;border-radius:.5rem}
+
+/* Scroll reveal (classes are added by main.js, so without JS everything simply shows).
+   Hidden: lifted 36px and transparent. Visible: settles into place after its stagger delay.
+   Hiding happens off screen, so it is quick and has no delay. */
+.reveal{opacity:0;transform:translate3d(0,-36px,0);transition:opacity .3s ease,transform .3s ease}
+.reveal--left{transform:translate3d(-30px,0,0)}
+.reveal.is-visible{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.25,1,.5,1) var(--reveal-delay,0ms),transform .9s cubic-bezier(.25,1,.5,1) var(--reveal-delay,0ms)}
+
+/* Menu text keeps a faint shadow so it reads over light images behind the see-through bar */
+.nav__link,.nav__logo{text-shadow:0 1px 8px rgba(0,0,0,.55)}
+
+/* Mobile menu panel: frosted glass instead of solid black (the header blur sits on ::before,
+   so this panel can use its own backdrop-filter without being trapped) */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    @media screen and (max-width:767px){
+        .nav__menu{background-color:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+    }
+}
+
+/* Contact form: frosted dark fields with a thin white edge instead of solid white boxes */
+.contact__input{background-color:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.35);font-family:var(--body-font);transition:border-color .25s ease,background-color .25s ease}
+.contact__input::placeholder{color:rgba(255,255,255,.55)}
+.contact__input:focus{border-color:#fff;background-color:rgba(255,255,255,.1)}
+
+/* Send button in the site font, not the browser default */
+.contact__button{font-family:var(--body-font);font-weight:600}
+
+/* Phones: keep project media off the screen edges, same 1rem side margin as the text */
+@media screen and (max-width:767px){
+    .portfolio__img,.portfolio__video{width:calc(100% - 2rem);margin-left:auto;margin-right:auto}
+}
+
+/* Badges: sit the badge in the upper part of the card so the title and text below never cover it,
+   give the title the same side padding as the text, and use the site font throughout */
+.swiper-slide{background-position:0 0,50% 12% !important;background-size:auto,auto 48% !important}
+.swiper-slide h2{padding:0 1.563rem;font-size:1.25rem;line-height:1.3;margin-bottom:.4rem}
+.swiper-slide p{font-family:var(--body-font)}
+.swiper-slide #read__more{display:inline-block;padding:0 1.563rem}
+
+/* Hero buttons: all three outlined alike and fill white on hover. The reveal rule sets its own
+   transition, so add the hover colour change back here */
+.home__button.reveal.is-visible{transition:opacity .9s cubic-bezier(.25,1,.5,1) var(--reveal-delay,0ms),transform .9s cubic-bezier(.25,1,.5,1) var(--reveal-delay,0ms),background-color .25s ease,color .25s ease}
+
+/* ===== FROSTED DETAILS ===== */
+/* Publication cards: frosted strip behind the title so it reads over the badge image */
+.swiper-slide-active div{
+    width: 100%;
+    padding-top: .9rem;
+    background: rgba(0,0,0,.35);
+    border-top: 1px solid rgba(255,255,255,.14);
+    border-radius: 0 0 .5rem .5rem;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+    .swiper-slide-active div{
+        -webkit-backdrop-filter: blur(12px) saturate(140%);
+        backdrop-filter: blur(12px) saturate(140%);
+    }
+}
+
+/* Back-to-top button: frosted circle, fades in after the hero */
+.to-top{
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 90;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.5rem;
+    background: rgba(0,0,0,.45);
+    border: 1px solid rgba(255,255,255,.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s, background-color .2s ease, color .2s ease;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+    .to-top{
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+    }
+}
+.to-top.is-shown{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:#fff;color:#000}
+.to-top:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media screen and (max-width: 767px){
+    .to-top{right:1rem;bottom:1rem}
+}
+@media (prefers-reduced-motion: reduce){
+    .to-top{transition:none}
+}
+
+/* Project image hover: dark glass like the nav instead of the milky white blur,
+   so the screenshot still shows through and the button stays readable */
+.portfolio__link{
+    background-color: rgba(0,0,0,.4);
+    -webkit-backdrop-filter: blur(6px) saturate(150%);
+    backdrop-filter: blur(6px) saturate(150%);
+}
+.portfolio__img:focus-within .portfolio__link{bottom:0}
+.portfolio__link a.portfolio__link-name{
+    color: #fff;
+    font-weight: 600;
+    padding: .55rem 1.1rem;
+    border: 2px solid #fff;
+    border-radius: .35rem;
+    background-color: rgba(0,0,0,.25);
+    transition: background-color .2s ease, color .2s ease;
+}
+.portfolio__link a.portfolio__link-name:hover{background-color:#fff;color:#000}
+
+/* Back-to-top: white glass at rest, solid white on hover, with a slow float.
+   The float uses `translate` so it doesn't fight the fade-in `transform`. */
+.to-top{
+    background: rgba(255,255,255,.14);
+    border-color: rgba(255,255,255,.45);
+    box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+.to-top.is-shown{animation: to-top-float 3s ease-in-out infinite}
+.to-top:hover{background:#fff;color:#000;animation-play-state:paused}
+@keyframes to-top-float{
+    0%,100%{translate:0 0}
+    50%{translate:0 -6px}
+}
+@media (prefers-reduced-motion: reduce){
+    .to-top.is-shown{animation:none}
+}
+
+/* Lighter glass on the project overlay: less tint, softer blur, so more of the picture shows */
+.portfolio__link{
+    background-color: rgba(0,0,0,.2);
+    -webkit-backdrop-filter: blur(3px) saturate(140%);
+    backdrop-filter: blur(3px) saturate(140%);
+}
+.portfolio__link a.portfolio__link-name{
+    background-color: rgba(0,0,0,.45);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* ===== GLASS ===== */
+/* One shared glass look: a faint white sheen, a bright top edge and a light blur,
+   used on the project overlay, its button, the badge strip and back-to-top */
+.portfolio__link{
+    background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04) 45%, rgba(0,0,0,.12));
+    -webkit-backdrop-filter: blur(2px) saturate(150%);
+    backdrop-filter: blur(2px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.portfolio__link a.portfolio__link-name,
+.to-top{
+    background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
+    border: 1px solid rgba(255,255,255,.45);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 8px 24px rgba(0,0,0,.35);
+    -webkit-backdrop-filter: blur(12px) saturate(170%);
+    backdrop-filter: blur(12px) saturate(170%);
+    text-shadow: 0 1px 2px rgba(0,0,0,.45);
+}
+.portfolio__link a.portfolio__link-name:hover,
+.to-top:hover{background:#fff;color:#000;text-shadow:none}
+.swiper-slide-active div{
+    background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.02) 50%, rgba(0,0,0,.25));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+}
+/* Most project images are light diagrams, so the button glass needs a darker base for white text */
+.portfolio__link a.portfolio__link-name{
+    background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.02)), rgba(0,0,0,.45);
+}
+.portfolio__link a.portfolio__link-name:hover{background:#fff}
+/* Diagrams have small text, so keep the overlay blur very light: the picture should stay readable */
+.portfolio__link{
+    -webkit-backdrop-filter: blur(.75px) saturate(130%);
+    backdrop-filter: blur(.75px) saturate(130%);
+}
+
+/* Profile photo: larger on desktop so it balances the three-paragraph About text,
+   with the same soft corners and hairline outline as the project media */
+.ab{width:240px;height:240px}
+.ab img{width:100%;height:100%;object-fit:cover;border-radius:.75rem;border:1px solid rgba(255,255,255,.35)}
+@media screen and (min-width: 768px){
+    .ab{width:320px;height:320px}
 }

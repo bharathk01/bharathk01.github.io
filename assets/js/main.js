@@ -42,39 +42,78 @@ function scrollActive(){
 }
 
 /*===== SCROLL REVEAL ANIMATION =====*/
-const sr = ScrollReveal({
-    origin: 'top',
-    distance: '80px',
-    duration: 2000,
-    reset: true
-})
+// Content drops in from above as it comes into view and replays each time you come back to it,
+// like the original site, but shorter and softer. Two observers: one shows an element once it is
+// on screen, the other hides it again only after it is well off screen, so the 36px drop can never
+// push it back across the edge and make it flicker. Transform and opacity only, so it stays smooth.
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/*SCROLL HOME*/
-sr.reveal('.home__title', {})
-sr.reveal('.home__scroll', {delay: 200})
-sr.reveal('.home__img', {origin:'right', delay: 400})
+// [selector, base delay ms, stagger ms between siblings, start position]
+const revealGroups = [
+    ['.section-title', 0, 0],
+    ['.home__title', 0, 0],
+    ['.home__tagline', 250, 0],
+    ['.home__button', 400, 100],
+    ['.home__scroll', 650, 0],
+    ['.ab', 0, 0, 'left'],
+    ['.about__container .about__subtitle', 100, 0],
+    ['.about__container .about__profession', 180, 0],
+    ['.about__social-icon', 260, 70],
+    ['.about__text', 380, 0],
+    ['.experience__role .about__subtitle', 0, 0],
+    ['.experience__role .about__profession', 100, 0],
+    ['.experience__points li', 150, 90],
+    ['.experience__tags .skills__name', 0, 35],
+    ['.skills__group .skills__subtitle', 0, 0],
+    ['.skills__group .skills__name', 100, 30],
+    ['.portfolio__container h4', 0, 0],
+    ['.portfolio__video', 100, 0],
+    ['.portfolio__img', 100, 0],
+    ['.portfolio__desc', 180, 0],
+    ['.portfolio__details', 260, 0],
+    ['.blogs__name > div > a', 0, 0],
+    ['.blog__links li', 0, 80],
+    ['#read__more', 150, 0],
+    ['.contact__subtitle', 0, 0],
+    ['.contact__text', 100, 0],
+    ['.contact__input', 150, 80],
+    ['.contact__button', 350, 0],
+]
+const MAX_DELAY = 800  // long tag lists shouldn't keep the last tag waiting
 
-/*SCROLL ABOUT*/
-sr.reveal('.about__img', {delay: 500})
-sr.reveal('.about__subtitle', {delay: 300})
-sr.reveal('.about__profession', {delay: 400})
-sr.reveal('.about__text', {delay: 500})
-sr.reveal('.about__social-icon', {delay: 600, interval: 200})
+if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const targets = []
+    revealGroups.forEach(([selector, base, stagger, from]) => {
+        document.querySelectorAll(selector).forEach(el => {
+            if (el.classList.contains('reveal')) return
+            // Stagger counts only siblings from the same group, so each list starts from zero
+            const siblings = [...el.parentElement.children].filter(c => c.matches(selector))
+            const delay = Math.min(base + siblings.indexOf(el) * stagger, MAX_DELAY)
+            el.style.setProperty('--reveal-delay', delay + 'ms')
+            el.classList.add('reveal')
+            if (from === 'left') el.classList.add('reveal--left')
+            targets.push(el)
+        })
+    })
 
-/*SCROLL SKILLS*/
-sr.reveal('.skills__subtitle', {})
-sr.reveal('.skills__name', {distance: '20px', delay: 50, interval: 100})
-sr.reveal('.skills__img', {delay: 400})
+    // Show once the element's top is inside the visible area below the fixed header
+    const showObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible') })
+    }, {rootMargin: '-64px 0px -8% 0px', threshold: 0})
 
-/*SCROLL PORTFOLIO*/
-sr.reveal('.portfolio__img', {interval: 200})
+    // Hide only once it is more than 120px off screen, so it is ready to replay next time
+    const resetObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (!e.isIntersecting) e.target.classList.remove('is-visible') })
+    }, {rootMargin: '120px 0px 120px 0px', threshold: 0})
 
-/*SCROLL CONTACT*/
-sr.reveal('.contact__subtitle', {})
-sr.reveal('.contact__text', {interval: 200})
-sr.reveal('.contact__input', {delay: 400})
-sr.reveal('.contact__button', {delay: 600})
+    targets.forEach(el => { showObserver.observe(el); resetObserver.observe(el) })
+}
 
-
-
-
+/*===== BACK TO TOP =====*/
+// Only show the button once the hero is mostly scrolled away, so it never sits over the intro
+const toTop = document.querySelector('.to-top')
+if (toTop) {
+    const toggleToTop = () => toTop.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.6)
+    window.addEventListener('scroll', toggleToTop, {passive: true})
+    toggleToTop()
+}
